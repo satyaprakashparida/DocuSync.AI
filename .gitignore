@@ -1,0 +1,123 @@
+# Root .gitignore for CE.SCP.NEXUS.MCP
+# Based on Microsoft Docs guidance (see: https://learn.microsoft.com/azure/devops/repos/git/ignore-files) 
+# and the official GitHub VisualStudio.gitignore template with project-specific additions.
+
+###############################
+# Build results
+###############################
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# .NET intermediate / build artifacts
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Visual Studio cache/options
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Auto-generated files
+Generated*/
+
+# NuGet
+*.nupkg
+# Packages folder can be ignored if using PackageReference (Directory.Packages.props) and restore
+**/packages/*
+!**/packages/build/
+!**/packages/repositories.config
+# NuGet v3's project.json lock file
+project.assets.json
+*.nuget.props
+*.nuget.targets
+
+# Azure / publish profiles (if any appear later)
+*.Publish.xml
+*.pubxml
+*.pubxml.user
+
+# Logs / dumps
+*.log
+*.tlog
+*.dmp
+
+# OS junk
+[Dd]esktop.ini
+[Tt]humbs.db
+$RECYCLE.BIN/
+
+# Tooling
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# Resharper / Rider
+_ReSharper*/
+*.[Rr]e[Ss]harper
+.idea/
+*.DotSettings.user
+
+# DotCover
+.idea/.idea.DotSettings
+
+# Coverage
+*.coverage
+*.coveragexml
+coverage/
+TestResults/
+
+# StyleCop cache
+StyleCopReport.xml
+
+# Local configuration secrets (add if introduced)
+appsettings.Development.json
+appsettings.Local.json
+
+# MSTest test Results
+[Tt]est[Rr]esult*/
+
+# NCrunch
+_NCrunch_*/
+.*crunch*.local.xml
+
+# Entity Framework Migrations snapshot (optional keep if needed)
+# *ModelSnapshot.cs
+
+# Rider / JetBrains
+*.iml
+
+# Backup & transient
+*.bak
+*.swp
+*.tmp
+~$*
+
+# Package manager caches
+.npm/
+.yarn/
+.pnpm-store/
+
+# Git merge / diff
+*.orig
+
+# Additional project-specific ignores
+src/**/obj/
+src/**/bin/
+
+.vscode/*
+
+# End of file
+

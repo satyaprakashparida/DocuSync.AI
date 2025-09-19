@@ -1,0 +1,71 @@
+flowchart LR
+    %% DocuSync.AI System Architecture
+    %% Data Flow and Component Relationships
+    
+    %% Ingestion / Release Chain
+    A[Prod Release Event] --> B[Release Detector]
+    B --> C[Git Commit Range and Diff Extractor]
+    C --> D[Changed File Filter]
+
+    %% Storage Layer
+    D --> E[Versioned Blob Storage releases version]
+    E --> E1[manifest.json]
+    E --> E2[source/]
+
+    %% Parsing & Enrichment
+    E2 --> F[Roslyn Parser]
+    F --> G[Semantic Enrichment]
+    G --> H[Metadata Index and Cache]
+
+    %% MCP Tool Surface
+    subgraph MCP[MCP Server Tools]
+        H --> T1[List Files]
+        H --> T2[Get Method Details]
+        H --> T3[Search Business Logic]
+        H --> T4[Generate Docs]
+        H --> T5[Propose PR]
+    end
+
+    %% Personas
+    subgraph Personas
+        P1[Developer]
+        P2[PM]
+        P3[Security]
+        P4[Copilot Agent]
+        P5[Support]
+    end
+
+    T1 --> P1
+    T2 --> P1
+    T3 --> P1
+    T3 --> P2
+    T4 --> P2
+    T4 --> P3
+    T2 --> P4
+    T5 --> P1
+    T5 --> P2
+    T5 --> P3
+
+    %% Documentation Feedback Loop
+    G --> D1[Documentation Generator]
+    D1 --> D2[Auto PR Bot]
+    D2 --> R[Git Repository]
+    R --> B
+
+    %% Sidecars / Observability / Integrity
+    H --> S2[Observability]
+
+    %% Styling suggestions
+    classDef ingest fill:#0e7490,stroke:#055160,stroke-width:1,color:#fff
+    classDef storage fill:#334155,stroke:#0f172a,stroke-width:1,color:#f1f5f9
+    classDef analysis fill:#6d28d9,stroke:#4c1d95,stroke-width:1,color:#fdf4ff
+    classDef tools fill:#0369a1,stroke:#0c4a6e,stroke-width:1,color:#f0f9ff
+    classDef persona fill:#15803d,stroke:#14532d,stroke-width:1,color:#f0fdf4
+    classDef sidecar fill:#7c2d12,stroke:#431407,stroke-width:1,color:#fffbeb
+
+    class A,B,C,D ingest
+    class E,E1,E2 storage
+    class F,G,H analysis
+    class T1,T2,T3,T4,T5 tools
+    class P1,P2,P3,P4,P5 persona
+    class S2,D1,D2 sidecar
